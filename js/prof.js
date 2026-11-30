@@ -26,11 +26,11 @@ $('#cl').onchange=e=>{cls=e.target.value;sel=null;draw()};$('#f').onchange=e=>{i
 const dz=$('#dz');dz.onclick=()=>$('#f').click();dz.ondragover=e=>e.preventDefault();dz.ondrop=e=>{e.preventDefault();imp(e.dataTransfer.files)};
 const core=()=>new Promise(r=>{if(window.EPS?.all)return r(1);const x=document.createElement('script');x.src='../Mes_Apps_EPS/eps-core.js';x.onload=()=>r(!!window.EPS?.all);x.onerror=()=>r(0);document.head.append(x)});
 async function sync(quiet){let L=[];try{if(await core())L=(await EPS.all()).map(e=>({n:((e.nom||'')+' '+(e.prenom||'')).trim(),c:e.classe||'',id:e.id})).filter(e=>e.n)}catch{}
-if(!L.length)L=scan();if(L.length){D.list=L;sv();draw();quiet||toast(`${L.length} élèves récupérés depuis Mes Apps EPS`)}else quiet||toast("Liste introuvable : importe le .csv Pronote ou l'export de Mes Apps EPS")}
+if(!L.length)L=scan();if(L.length){D.list=L;sv();draw();quiet||toast(`${L.length} élèves récupérés depuis MesAppsEPS Prof`)}else quiet||toast("Liste introuvable : importe le .csv Pronote ou l'export de MesAppsEPS Prof")}
 $('#sc').onclick=()=>sync();
 $('#ex').onclick=()=>{const b=build().filter(x=>x.g.length);if(!b.length)return toast('Rien à exporter');dl('Step_compile.csv',csvOut([[...HEAD,'Statut'],...b.flatMap(x=>x.g.map(s=>[...rowOf(s),x.st]))]))};
 $('#rz').onclick=()=>{if(confirm('Effacer les séances importées (la liste est conservée) ?')){D.rows=[];sel=null;sv();draw()}};draw();if(!D.list.length)sync(1);
-$('#ps').onclick=async()=>{if(!await core())return toast('Mes Apps EPS introuvable');let n=0;
+$('#ps').onclick=async()=>{if(!await core())return toast('MesAppsEPS Prof introuvable');let n=0;
 for(const x of build()){if(!x.id||!x.g.length)continue;const v=x.g.filter(s=>calc(s).v=='validé').length;
 try{await EPS.setExt('step',x.id,{seances:x.g.length,validees_pct:Math.round(v/x.g.length*100),derniere_seance:x.g[0].date});n++}catch{}}
 toast(n?`Résumé Step ajouté à ${n} fiches élèves`:'Aucun élève reconnu à mettre à jour')};
