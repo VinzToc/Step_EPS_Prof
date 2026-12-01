@@ -24,7 +24,7 @@ document.querySelectorAll('tr.c').forEach(r=>r.onclick=()=>{sel=+r.dataset.i;dra
 $('#ls').textContent=D.list.length?`Liste active : ${D.list.length} élèves`:'Aucune liste importée'}
 $('#cl').onchange=e=>{cls=e.target.value;sel=null;draw()};$('#f').onchange=e=>{imp(e.target.files);e.target.value=''};
 const dz=$('#dz');dz.onclick=()=>$('#f').click();dz.ondragover=e=>e.preventDefault();dz.ondrop=e=>{e.preventDefault();imp(e.dataTransfer.files)};
-const core=()=>new Promise(r=>{if(window.EPS?.all)return r(1);const x=document.createElement('script');x.src='../Mes_Apps_EPS/eps-core.js';x.onload=()=>r(!!window.EPS?.all);x.onerror=()=>r(0);document.head.append(x)});
+const core=()=>new Promise(r=>{if(window.EPS?.all)return r(1);const x=document.createElement('script');x.src='../MesAppsEPS_Prof/eps-core.js';x.onload=()=>r(!!window.EPS?.all);x.onerror=()=>r(0);document.head.append(x)});
 async function sync(quiet){let L=[];try{if(await core())L=(await EPS.all()).map(e=>({n:((e.nom||'')+' '+(e.prenom||'')).trim(),c:e.classe||'',id:e.id})).filter(e=>e.n)}catch{}
 if(!L.length)L=scan();if(L.length){D.list=L;sv();draw();quiet||toast(`${L.length} élèves récupérés depuis MesAppsEPS Prof`)}else quiet||toast("Liste introuvable : importe le .csv Pronote ou l'export de MesAppsEPS Prof")}
 $('#sc').onclick=()=>sync();
