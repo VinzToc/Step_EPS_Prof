@@ -1,5 +1,16 @@
 [
  {
+  "v": "1.2.0",
+  "date": "2026-12-02",
+  "titre": "Séances imposées par l'enseignant",
+  "items": [
+   "Séances imposées : crée une séance (objectif, séries, répétitions, temps de travail et de récupération, échauffement, retour au calme, consignes) et affiche-la en QR code, en plein écran pour la projeter.",
+   "Récupération des séances par QR code : scanne les téléphones des élèves à la suite, la caméra reste ouverte.",
+   "Import des fichiers élèves en .xlsx, .json ou .csv ; export du compilé en .xlsx.",
+   "Logo de l'en-tête corrigé."
+  ]
+ },
+ {
   "v": "1.1.4",
   "date": "2026-11-30",
   "items": [
