@@ -1,5 +1,13 @@
 [
  {
+  "v": "1.2.1",
+  "date": "2026-12-03",
+  "items": [
+   "Les groupes d'enseignement importés dans MesAppsEPS Prof apparaissent maintenant dans le choix « Classe ou groupe » des séances imposées et dans le filtre des élèves.",
+   "La liste des élèves est relue depuis MesAppsEPS Prof à chaque ouverture et à la création d'une séance : un groupe ajouté dans le portail est visible tout de suite."
+  ]
+ },
+ {
   "v": "1.2.0",
   "date": "2026-12-02",
   "titre": "Séances imposées par l'enseignant",
