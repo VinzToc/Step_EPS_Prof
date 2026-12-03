@@ -104,3 +104,4 @@ button.mini{margin:0;padding:5px 9px;font-size:.78rem;border-radius:9px}
 a.btn.alt{background:#fff;color:var(--v);border:2px solid var(--v);text-decoration:none;padding:10px 14px;border-radius:12px;font:700 .95rem/1.2 inherit;display:inline-block}
 .ej{margin:6px 0 2px;font-size:.9rem}.ej button.del{padding:0 7px;font-size:.75rem}
 nav button{font-size:.9rem}
+.cih{font-size:.85rem;color:var(--deep);margin:12px 0 0}

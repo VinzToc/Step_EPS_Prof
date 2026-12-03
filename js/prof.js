@@ -1,4 +1,4 @@
-const K='step:prof',KU='step:prof:ui';let D=ld(K,{list:[],rows:[]}),U=ld(KU,{}),cls=U.cls||'',fm=U.fm||(cls.startsWith('g:')?'g':'c'),qs='',sel=null,ed=null;const svU=()=>localStorage[KU]=JSON.stringify({cls,fm,t:U.t});D.seances??=[];const sv=()=>localStorage[K]=JSON.stringify(D);
+const K='step:prof',KU='step:prof:ui';let D=ld(K,{list:[],rows:[]}),U=ld(KU,{}),cls=U.cls||'',fm=U.fm||(cls.startsWith('g:')?'g':'c'),qs='',sel=null,ed=null;const svU=()=>localStorage[KU]=JSON.stringify({cls,fm,t:U.t,cible:U.cible});D.seances??=[];D.seances.forEach(S=>{delete S.cl;delete S.gr});const sv=()=>localStorage[K]=JSON.stringify(D);
 const GS=v=>[...new Set((Array.isArray(v)?v:String(v??'').split('|')).map(x=>String(x).trim()).filter(Boolean))];
 const inSel=(x,c)=>!c||(c.startsWith('g:')?(x.gr||[]).includes(c.slice(2)):x.classe==c);
 const sub=(a,b)=>{const x=a.split(' '),y=b.split(' ');return x.every(t=>y.includes(t))||y.every(t=>x.includes(t))};
@@ -58,13 +58,13 @@ toast(n?`Résumé Step ajouté à ${n} fiches élèves`:'Aucun élève reconnu �
 /* ── Séances imposées : création, QR code, suivi des retours ── */
 function drawSI(){const el=$('#si');if(!el)return;const cl=[...new Set(D.list.map(e=>e.c).filter(Boolean))].sort(),gp=[...new Set(D.list.flatMap(e=>e.g||[]))].sort(),nb=S=>new Set(D.rows.filter(r=>r.sid==S.id).map(r=>r.k)).size;
  el.innerHTML=`<h2>Séances imposées</h2><small>Crée une séance : l'élève la charge en scannant le QR code, son chronomètre séquencé se lance, puis il te renvoie son bilan.</small>`+(ed?formSI(cl,gp):
- D.seances.map((S,i)=>`<div class="sit"><div><b>${esc(S.t)}</b> ${S.cl?`<span class="pill">${esc(S.cl)}</span>`:''}<br><small>${OBJ[S.o]||''} · ${S.i} % · ${SEQ.fmtL(SEQ.duree(S))} — ${SEQ.resume(S)}</small>${SEQ.frise(S)}${S.ench?`<p class="ej">🎵 Enchaînement à suivre : <b>${esc(S.ench.nom)}</b> <small>(${S.ench.b.length} bloc${S.ench.b.length>1?'s':''})</small> <button type="button" class="del" data-sxe="${i}" aria-label="Retirer l'enchaînement de la séance">✕</button></p>`:''}<small><b>${nb(S)}</b> retour(s) élève</small></div>
+ D.seances.map((S,i)=>`<div class="sit"><div><b>${esc(S.t)}</b> <br><small>${OBJ[S.o]||''} · ${S.i} % · ${SEQ.fmtL(SEQ.duree(S))} — ${SEQ.resume(S)}</small>${SEQ.frise(S)}${S.ench?`<p class="ej">🎵 Enchaînement à suivre : <b>${esc(S.ench.nom)}</b> <small>(${S.ench.b.length} bloc${S.ench.b.length>1?'s':''})</small> <button type="button" class="del" data-sxe="${i}" aria-label="Retirer l'enchaînement de la séance">✕</button></p>`:''}<small><b>${nb(S)}</b> retour(s) élève</small></div>
  <div class="bt"><button data-sq="${i}">QR code</button><button class="alt" data-se="${i}">Modifier</button><button class="alt" data-sc="${i}">Dupliquer</button><button class="alt" data-sp="${i}">Partager…</button><button class="del" data-sx="${i}" aria-label="Supprimer la séance">✕</button></div></div>`).join('')
  +`<div class="bt" style="margin-top:12px"><button id="snew" type="button">+ Nouvelle séance</button><button class="alt" id="simp" type="button">📂 Importer un modèle</button><a class="btn alt" href="${BIB.SITE}" target="_blank" rel="noopener">📚 Bibliothèque VinZ'Neuron ↗</a></div><input type="file" id="simpf" accept=".json,application/json" multiple hidden>`);bindSI()}
 function formSI(cl,gp){const S=ed,d=v=>v?SEQ.fmt(v):'',o=(a,v)=>a.map(([k,l])=>`<option value="${esc(k)}" ${String(v)==String(k)?'selected':''}>${esc(l)}</option>`).join('');
  return`<form id="qf" style="margin-top:12px"><h2>${S.id?'Modifier la séance':'Nouvelle séance'}</h2>
  <label>Titre<input id="qt" maxlength="40" required placeholder="ex : Step cardio – séance 3" value="${esc(S.t)}"></label>
- <div class="g"><label>Classe ou groupe<select id="qcl"><option value="">Toutes les classes</option>${gp.length?`<optgroup label="Classes">${o(cl.map(c=>[c,c]),S.cl)}</optgroup><optgroup label="Groupes">${o(gp.filter(g=>!cl.includes(g)).map(g=>[g,g]),S.cl)}</optgroup>`:o(cl.map(c=>[c,c]),S.cl)}</select></label><label>Objectif<select id="qo">${o(Object.entries(OBJ),S.o)}</select></label></div>
+ <label>Objectif<select id="qo">${o(Object.entries(OBJ),S.o)}</select></label>
  <label>Intensité visée : <span id="vqi">${S.i}</span> %<input type="range" id="qi" min="50" max="100" step="5" value="${S.i}"></label>
  <div class="g"><label>Séries<input type="number" id="qn" min="1" max="30" required value="${S.n}"></label><label>Répétitions par série<input type="number" id="qrp" min="1" max="50" required value="${S.rp||1}"></label></div>
  <div class="g"><label>Temps de travail<input id="qw" required placeholder="ex : 4:00" value="${d(S.w)}"></label><label id="lqr">Récup entre répétitions<input id="qr" placeholder="ex : 0:30" value="${d(S.r)}"></label><label>Récup entre séries<input id="qR" placeholder="ex : 2:00" value="${d(S.R)}"></label></div>
@@ -74,16 +74,26 @@ function formSI(cl,gp){const S=ed,d=v=>v?SEQ.fmt(v):'',o=(a,v)=>a.map(([k,l])=>`
  <small>Crée et sauvegarde tes enchaînements dans l'onglet « Enchaînements » : l'élève le reçoit avec la séance, dans le QR code.</small>
  <label>Consignes pour les élèves (facultatif)<textarea id="qc" maxlength="200" rows="2" placeholder="ex : Bloc de 4 temps, montée jambe droite puis gauche…">${esc(S.c)}</textarea></label>
  <div class="res" id="qp" aria-live="polite"></div><div class="bt"><button>Enregistrer et afficher le QR code</button><button type="button" class="alt" id="qk">Annuler</button></div></form>`}
-function lireSI(){const v=id=>$('#'+id).value.trim(),S={k:'S',v:1,id:ed.id||Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:v('qt'),cl:v('qcl'),o:+v('qo'),i:+v('qi'),
+function lireSI(){const v=id=>$('#'+id).value.trim(),S={k:'S',v:1,id:ed.id||Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:v('qt'),o:+v('qo'),i:+v('qi'),
  n:+v('qn'),rp:+v('qrp')||1,w:SEQ.dur(v('qw')),r:SEQ.dur(v('qr')),R:SEQ.dur(v('qR')),e:SEQ.dur(v('qe')),rc:SEQ.dur(v('qrc')),c:v('qc')};
  const bad=['w','r','R','e','rc'].filter(k=>isNaN(S[k]));for(const k of Object.keys(S))if(S[k]===''||S[k]===0||Number.isNaN(S[k]))delete S[k];if(S.rp==1)delete S.r;
  const en=v('qen'),x=en=='_ed'?ed.ench:E.enchs.find(e=>e.id==en);if(x)S.ench={id:x.id,nom:x.nom,b:x.b.map(L=>[...L])};return{S,bad}}
 /* Séance → contenu du QR : l'enchaînement voyage en code compact (« nom|codes », 1 caractère par pas) */
 function pourQR(S){const o={...S};delete o.ench;if(S.ench?.b?.length)o.x=String(S.ench.nom).slice(0,30).replace(/\|/g,'/')+'|'+PASC.enc(S.ench.b);return o}
-function qrSI(S){SEQ.montrerQR({titre:S.t,sous:`${OBJ[S.o]||''} · intensité ${S.i} % · ${SEQ.fmtL(SEQ.duree(S))}${S.cl?' · '+esc(S.cl):''}<br><small>${SEQ.resume(S)}</small>`,texte:SEQ.lien('s',pourQR(S)),
+/* Utiliser une séance : on choisit la classe ou le groupe au moment d'afficher le QR code (la séance elle-même ne garde aucune classe) */
+function qrSI(S){const cl=[...new Set(D.list.map(e=>e.c).filter(Boolean))].sort(),gp=[...new Set(D.list.flatMap(e=>e.g||[]))].sort();
+ if(!cl.length&&!gp.length)return montreQR(S,'');const der=U.cible??cls,o=document.createElement('div');o.className='ov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+ const ch=(v,l)=>`<button type="button" class="chip ${v==der?'on':''}" data-ci="${esc(v)}">${esc(l)}</button>`;
+ o.innerHTML=`<div class="ovb"><h2>Utiliser « ${esc(S.t)} »</h2><p><small>Pour quelle classe ou quel groupe affiches-tu cette séance ?</small></p>
+ <h3 class="cih">Classes</h3><div class="chips">${ch('','Toutes les classes')}${cl.map(c=>ch(c,c)).join('')}</div>${gp.length?`<h3 class="cih">Groupes</h3><div class="chips">${gp.map(g=>ch('g:'+g,g)).join('')}</div>`:''}
+ <div class="bt" style="margin-top:14px"><button type="button" class="alt" id="cix">Annuler</button></div></div>`;
+ document.body.append(o);o.onclick=e=>{if(e.target==o)o.remove()};o.querySelector('#cix').onclick=()=>o.remove();
+ o.querySelectorAll('[data-ci]').forEach(b=>b.onclick=()=>{U.cible=b.dataset.ci;svU();o.remove();montreQR(S,U.cible)})}
+function montreQR(S,cible){const x={...S};if(cible.startsWith('g:'))x.gr=cible.slice(2);else if(cible)x.cl=cible;const lab=x.gr?'groupe '+x.gr:x.cl?'classe '+x.cl:'';
+ SEQ.montrerQR({titre:S.t,sous:`${OBJ[S.o]||''} · intensité ${S.i} % · ${SEQ.fmtL(SEQ.duree(S))}${lab?' · '+esc(lab):''}${S.ench?' · 🎵 '+esc(S.ench.nom):''}<br><small>${SEQ.resume(S)}</small>`,texte:SEQ.lien('s',pourQR(x)),
  aide:"Les élèves scannent ce code dans StepCarnet (« Scanner le QR code de la séance ») ou avec l'appareil photo de leur téléphone."})}
 function bindSI(){const q=id=>$('#'+id),A=x=>document.querySelectorAll(x);
- if(q('snew'))q('snew').onclick=async()=>{if(D.list.some(e=>e.id)||!D.list.length)await sync(1);ed={t:'',cl:cls.replace(/^g:/,''),o:2,i:80,n:3,rp:1,w:240,r:30,R:120};drawSI()};
+ if(q('snew'))q('snew').onclick=async()=>{if(D.list.some(e=>e.id)||!D.list.length)await sync(1);ed={t:'',o:2,i:80,n:3,rp:1,w:240,r:30,R:120};drawSI()};
  A('[data-sq]').forEach(b=>b.onclick=()=>qrSI(D.seances[+b.dataset.sq]));
  A('[data-sp]').forEach(b=>b.onclick=()=>{const S=D.seances[+b.dataset.sp];BIB.menu(BIB.modele({nom:S.t,desc:S.c||'',seances:[S],enchainements:S.ench?[S.ench]:[]}),{biblio:true})});
  A('[data-sxe]').forEach(b=>b.onclick=()=>{const S=D.seances[+b.dataset.sxe];if(confirm(`Retirer l'enchaînement « ${S.ench.nom} » de cette séance ?`)){delete S.ench;sv();drawSI()}});

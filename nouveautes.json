@@ -1,5 +1,14 @@
 [
  {
+  "v": "1.5.1",
+  "date": "2026-12-03",
+  "items": [
+   "Une séance n'est plus liée à une classe : tu choisis la classe ou le groupe au moment de l'utiliser (bouton « QR code »). Ton dernier choix est proposé par défaut.",
+   "Les séances partagées ou proposées à la bibliothèque ne contiennent ainsi aucune information sur tes classes. Les classes déjà enregistrées sur tes anciennes séances ont été retirées.",
+   "« Proposer à la bibliothèque » : plus de case « aucun nom d'élève » à cocher, puisque le fichier ne contient que les réglages de la séance, des blocs ou des enchaînements."
+  ]
+ },
+ {
   "v": "1.5.0",
   "date": "2026-12-03",
   "titre": "Enchaînements et bibliothèque VinZ'Neuron",
