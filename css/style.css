@@ -55,3 +55,9 @@ small{color:#6b5d8f}
 @media print{body>*:not(.ovqr){display:none!important}.ovqr{position:static;background:none}.ovqr .ovb{box-shadow:none}.ovqr .bt{display:none}}
 .sit{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}.sit>div:first-child{flex:1;min-width:230px}.sit .bt button{padding:8px 12px}
 [hidden]{display:none!important}
+button.mini{margin:0;padding:5px 9px;font-size:.78rem;border-radius:9px}
+/* ── Mise à jour et installation ── */
+#majb{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;z-index:40;max-width:620px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;background:var(--ink);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px #0006}
+#majb>div{flex:1 1 220px}#majb b{display:block}#majb small{color:#d9cff5}#majb button{margin:0;padding:9px 14px}#majb button.alt{background:none;color:#fff;border-color:#fff8}
+.ins{text-align:center}.ins img{border-radius:22%;box-shadow:0 6px 18px #6d28d955;margin:4px auto 8px;display:block}.ins ul{text-align:left;margin:10px 0;padding-left:22px}.ins li{margin:4px 0}.ins .bt{justify-content:center;margin-top:12px}.ins .res{text-align:left}
+#ver .mini{margin:6px 2px 0}

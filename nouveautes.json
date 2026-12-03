@@ -1,5 +1,13 @@
 [
  {
+  "v": "1.3.0",
+  "date": "2026-12-03",
+  "items": [
+   "Vérification des mises à jour au lancement : un bandeau propose « Mettre à jour » dès qu'une nouvelle version est en ligne. Le numéro de version et un bouton « Vérifier les mises à jour » sont en bas de page.",
+   "À la première ouverture, StepEPS Prof propose de s'installer sur l'appareil (bouton Installer, ou marche à suivre sur iPhone / iPad). Le bouton « Installer l'appli » reste disponible en bas de page."
+  ]
+ },
+ {
   "v": "1.2.1",
   "date": "2026-12-03",
   "items": [
