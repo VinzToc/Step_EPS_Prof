@@ -61,3 +61,7 @@ button.mini{margin:0;padding:5px 9px;font-size:.78rem;border-radius:9px}
 #majb>div{flex:1 1 220px}#majb b{display:block}#majb small{color:#d9cff5}#majb button{margin:0;padding:9px 14px}#majb button.alt{background:none;color:#fff;border-color:#fff8}
 .ins{text-align:center}.ins img{border-radius:22%;box-shadow:0 6px 18px #6d28d955;margin:4px auto 8px;display:block}.ins ul{text-align:left;margin:10px 0;padding-left:22px}.ins li{margin:4px 0}.ins .bt{justify-content:center;margin-top:12px}.ins .res{text-align:left}
 #ver .mini{margin:6px 2px 0}
+/* ── Onglets et filtre classe / groupe ── */
+.seg{display:flex;background:var(--lil);border-radius:12px;padding:4px;gap:4px}.seg button{flex:1;margin:0;padding:9px 6px;background:none;color:var(--v);font-size:.92rem}.seg button.on{background:var(--v);color:#fff}.seg button:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{margin:0;padding:7px 12px;border-radius:99px;background:#fff;color:var(--deep);border:2px solid var(--line);font-size:.88rem}.chip small{color:inherit;opacity:.7;font-weight:600}.chip.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+#dz{padding:14px;margin-top:10px}@media(max-width:700px),(pointer:coarse){#dz{display:none}}

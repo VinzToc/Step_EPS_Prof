@@ -1,4 +1,4 @@
-const K='step:prof';let D=ld(K,{list:[],rows:[]}),cls='',sel=null,ed=null;D.seances??=[];const sv=()=>localStorage[K]=JSON.stringify(D);
+const K='step:prof',KU='step:prof:ui';let D=ld(K,{list:[],rows:[]}),U=ld(KU,{}),cls=U.cls||'',fm=U.fm||(cls.startsWith('g:')?'g':'c'),qs='',sel=null,ed=null;const svU=()=>localStorage[KU]=JSON.stringify({cls,fm,t:U.t});D.seances??=[];const sv=()=>localStorage[K]=JSON.stringify(D);
 const GS=v=>[...new Set((Array.isArray(v)?v:String(v??'').split('|')).map(x=>String(x).trim()).filter(Boolean))];
 const inSel=(x,c)=>!c||(c.startsWith('g:')?(x.gr||[]).includes(c.slice(2)):x.classe==c);
 const sub=(a,b)=>{const x=a.split(' '),y=b.split(' ');return x.every(t=>y.includes(t))||y.every(t=>x.includes(t))};
@@ -27,15 +27,21 @@ for(const k in G){const g=G[k],s=g[0],e=find(g,k);if(e)used.add(D.list.indexOf(e
 const st=!D.list.length?'sans liste':!e?'non reconnu':norm(e.c).replace(/ /g,'')!=norm(s.classe).replace(/ /g,'')?'classe ≠ '+e.c:'reconnu';
 out.push({id:e?.id,nom:e?e.n:s.nom+' '+s.prenom,classe:e?e.c:s.classe,gr:e?.g||[],g:g.sort((x,y)=>y.date>x.date?1:-1),st})}
 D.list.forEach((e,i)=>{if(!used.has(i))out.push({id:e.id,nom:e.n,classe:e.c,gr:e.g||[],g:[],st:'aucune séance'})});return out.sort((a,b)=>a.classe.localeCompare(b.classe)||a.nom.localeCompare(b.nom))}
-function draw(){const all=build(),cl=[...new Set(all.map(x=>x.classe))].sort(),gp=[...new Set(all.flatMap(x=>x.gr))].sort(),A=all.filter(x=>inSel(x,cls)),n=x=>x.g.length,okp=x=>n(x)?Math.round(x.g.filter(s=>calc(s).v=='validé').length/n(x)*100):'–';
-$('#cl').innerHTML='<option value="">Toutes les classes</option>'+(gp.length?'<optgroup label="Classes">':'')+cl.map(c=>`<option ${c==cls?'selected':''}>${esc(c)}</option>`).join('')+(gp.length?'</optgroup><optgroup label="Groupes">'+gp.map(g=>`<option value="g:${esc(g)}" ${'g:'+g==cls?'selected':''}>${esc(g)}</option>`).join('')+'</optgroup>':'');
+function draw(){const all=build(),cl=[...new Set(all.map(x=>x.classe))].sort(),gp=[...new Set(all.flatMap(x=>x.gr))].sort(),A=all.filter(x=>inSel(x,cls)&&(!qs||norm(x.nom).includes(qs))),n=x=>x.g.length,okp=x=>n(x)?Math.round(x.g.filter(s=>calc(s).v=='validé').length/n(x)*100):'–';
+if(fm=='g'&&!gp.length)fm='c';if(cls&&!(cls.startsWith('g:')?gp.includes(cls.slice(2)):cl.includes(cls)))cls='';
+const nb=f=>all.filter(x=>inSel(x,f)).length,chip=(v,l)=>`<button type="button" class="chip ${v==cls?'on':''}" data-cls="${esc(v)}" aria-pressed="${v==cls}">${esc(l)} <small>${nb(v)}</small></button>`;
+$('#fm').innerHTML=`<button type="button" data-fm="c" class="${fm=='c'?'on':''}" aria-pressed="${fm=='c'}">Par classe</button><button type="button" data-fm="g" class="${fm=='g'?'on':''}" aria-pressed="${fm=='g'}" ${gp.length?'':'disabled title="Aucun groupe dans la liste"'}>Par groupe${gp.length?'':' (aucun)'}</button>`;
+$('#chips').innerHTML=chip('',fm=='g'?'Tous les élèves':'Toutes les classes')+(fm=='g'?gp.map(g=>chip('g:'+g,g)):cl.map(c=>chip(c,c))).join('');
+$('#ftit').textContent=cls?(cls.startsWith('g:')?'Groupe '+cls.slice(2):'Classe '+cls):(fm=='g'?'Tous les élèves':'Toutes les classes');
+document.querySelectorAll('[data-fm]').forEach(b=>b.onclick=()=>{if(fm!=b.dataset.fm){fm=b.dataset.fm;cls='';sel=null;svU();draw()}});
+document.querySelectorAll('[data-cls]').forEach(b=>b.onclick=()=>{cls=b.dataset.cls;sel=null;svU();draw()});
 $('#st').innerHTML=`<div><b>${A.length}</b>élèves</div><div><b>${A.filter(n).length}</b>avec séances</div><div><b>${A.reduce((t,x)=>t+n(x),0)}</b>séances</div><div><b>${A.filter(x=>x.st=='non reconnu'||x.st.startsWith('classe')).length}</b>à vérifier</div>`;
-$('#tb').innerHTML=A.map((x,i)=>`<tr class="c" data-i="${all.indexOf(x)}"><td><b>${esc(x.nom)}</b></td><td>${esc(x.classe)}</td><td>${n(x)}</td><td>${n(x)?new Date(x.g[0].date).toLocaleDateString('fr-FR'):'–'}</td><td>${okp(x)}${n(x)?' %':''}</td><td><span class="pill ${x.st=='reconnu'?'ok':x.st=='aucune séance'||x.st=='sans liste'?'':x.st=='non reconnu'?'ko':'warn'}">${esc(x.st)}</span></td></tr>`).join('');
+$('#tb').innerHTML=(A.length?'':`<tr><td colspan="6"><small>${D.list.length||D.rows.length?'Aucun élève pour ce filtre.':'Récupère la liste de la classe ou les séances des élèves ci-dessus.'}</small></td></tr>`)+A.map((x,i)=>`<tr class="c" data-i="${all.indexOf(x)}"><td><b>${esc(x.nom)}</b></td><td>${esc(x.classe)}</td><td>${n(x)}</td><td>${n(x)?new Date(x.g[0].date).toLocaleDateString('fr-FR'):'–'}</td><td>${okp(x)}${n(x)?' %':''}</td><td><span class="pill ${x.st=='reconnu'?'ok':x.st=='aucune séance'||x.st=='sans liste'?'':x.st=='non reconnu'?'ko':'warn'}">${esc(x.st)}</span></td></tr>`).join('');
 const d=all[sel];$("#dt").hidden=!d;$("#dt").innerHTML=d?`<h2>${esc(d.nom)} · ${esc(d.classe)}</h2>`+(d.g.map(s=>{const c=calc(s);return`<p style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${new Date(s.date).toLocaleDateString('fr-FR')}</b> · ${OBJ[s.obj]||''} · FC moy. ${c.m} / visée ${c.t} <span class="pill ${vc(c.v)}">${c.v}</span> · forme ${s.fd}→${s.ff}${s.sid?`<br><span class="pill" style="background:var(--v)">${esc(s.sti||'séance imposée')}</span> <small>séries ${esc(s.sr)}/${esc(s.sn)} · FC par série : ${esc(String(s.fcs||'–').replace(/-/g,' · '))}</small>`:''}<br><small>${esc(s.res)}</small></p>`}).join('')||'<small>Aucune séance reçue.</small>'):'';
 document.querySelectorAll('tr.c').forEach(r=>r.onclick=()=>{sel=+r.dataset.i;draw();$('#dt').scrollIntoView({behavior:'smooth'})});
 $('#ls').textContent=D.list.length?`Liste active : ${D.list.length} élèves`:'Aucune liste importée';drawSI()}
-$('#cl').onchange=e=>{cls=e.target.value;sel=null;draw()};$('#f').onchange=e=>{imp(e.target.files);e.target.value=''};
-const dz=$('#dz');dz.onclick=()=>$('#f').click();dz.ondragover=e=>e.preventDefault();dz.ondrop=e=>{e.preventDefault();imp(e.dataTransfer.files)};
+$('#q').oninput=e=>{qs=norm(e.target.value);sel=null;draw()};$('#f').onchange=e=>{imp(e.target.files);e.target.value=''};
+const dz=$('#dz');dz.onclick=()=>$('#f').click();$('#fi').onclick=()=>$('#f').click();dz.ondragover=e=>e.preventDefault();dz.ondrop=e=>{e.preventDefault();imp(e.dataTransfer.files)};
 const core=()=>new Promise(r=>{if(window.EPS?.all)return r(1);const x=document.createElement('script');x.src='../MesAppsEPS_Prof/eps-core.js';x.onload=()=>r(!!window.EPS?.all);x.onerror=()=>r(0);document.head.append(x)});
 async function sync(quiet){let L=[];try{if(await core())L=(await EPS.all()).map(e=>({n:((e.nom||'')+' '+(e.prenom||'')).trim(),c:e.classe||'',id:e.id,g:GS(e.groupes)})).filter(e=>e.n)}catch{}
 if(!L.length)L=scan();if(L.length){D.list=L;sv();draw();quiet||toast(`${L.length} élèves récupérés depuis MesAppsEPS Prof`)}else quiet||toast("Liste introuvable : importe le .csv Pronote ou l'export de MesAppsEPS Prof")}
@@ -82,5 +88,9 @@ function bindSI(){const q=id=>$('#'+id),A=x=>document.querySelectorAll(x);
  q('qf').onsubmit=e=>{e.preventDefault();const{S,bad}=lireSI();if(bad.length||!(S.w>0)||!(S.n>0))return toast('Vérifie les durées de la séance');
   const i=D.seances.findIndex(x=>x.id==S.id);i<0?D.seances.unshift(S):D.seances[i]=S;ed=null;sv();drawSI();qrSI(S)}}
 /* Résultat reçu par lien (QR lu avec l'appareil photo) */
-function lienRecu(){if(!/[#&]r=/.test(location.hash))return;const r=recoit(location.hash);history.replaceState(null,'',location.pathname+location.search);toast(r.msg)}
+function lienRecu(){if(!/[#&]r=/.test(location.hash))return;if(window.onglet)onglet('b');const r=recoit(location.hash);history.replaceState(null,'',location.pathname+location.search);toast(r.msg)}
 lienRecu();addEventListener('hashchange',lienRecu);
+
+/* ── Onglets : Séances / Bilans élèves ── */
+function onglet(t){U.t=t;svU();document.querySelectorAll('[data-tab]').forEach(e=>e.hidden=e.dataset.tab!=t);document.querySelectorAll('nav [data-t]').forEach(b=>{b.classList.toggle('on',b.dataset.t==t);b.setAttribute('aria-current',b.dataset.t==t?'page':'false')});scrollTo(0,0)}
+document.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>onglet(b.dataset.t));onglet(U.t=='b'?'b':'s');
