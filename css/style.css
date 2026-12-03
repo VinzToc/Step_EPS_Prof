@@ -65,3 +65,42 @@ button.mini{margin:0;padding:5px 9px;font-size:.78rem;border-radius:9px}
 .seg{display:flex;background:var(--lil);border-radius:12px;padding:4px;gap:4px}.seg button{flex:1;margin:0;padding:9px 6px;background:none;color:var(--v);font-size:.92rem}.seg button.on{background:var(--v);color:#fff}.seg button:disabled{opacity:.45;cursor:default}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{margin:0;padding:7px 12px;border-radius:99px;background:#fff;color:var(--deep);border:2px solid var(--line);font-size:.88rem}.chip small{color:inherit;opacity:.7;font-weight:600}.chip.on{background:var(--deep);color:#fff;border-color:var(--deep)}
 #dz{padding:14px;margin-top:10px}@media(max-width:700px),(pointer:coarse){#dz{display:none}}
+/* ── Onglet Enchaînement : tuiles de pas, blocs de 32 temps ── */
+.n1{--c:#16a34a;--f:#fff}.n2{--c:#2563eb;--f:#fff}.n3{--c:#facc15;--f:#1b0f3a}.n4{--c:#dc2626;--f:#fff}
+#ench h3{font-size:.9rem;color:var(--deep);margin:14px 0 6px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;font-weight:600}.leg i{display:inline-block;width:22px;height:12px;border-radius:4px;background:var(--c);margin-right:5px;vertical-align:-1px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{position:relative;background:var(--c);color:var(--f);border-radius:10px;padding:6px 8px 22px;min-height:52px;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent;box-shadow:inset 0 -3px #0002;touch-action:manipulation}
+.tile *,.pp *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tile.t4{width:calc(25% - 5px)}.tile.t8{width:calc(50% - 3px)}
+@media(max-width:560px){.tile.t4{width:calc(33.33% - 4px)}.tile.t8{width:calc(66.66% - 2px)}}
+.tile .tn{display:block;font-weight:800;font-size:.82rem;line-height:1.15}.tile .tm{position:absolute;left:8px;bottom:5px;font-size:.72rem;font-weight:700;opacity:.9}
+.tile .inf{position:absolute;right:3px;bottom:3px;margin:0;padding:1px 7px;font-size:.72rem;border-radius:99px;background:#fff;color:var(--ink);border:0}
+.tile.no{opacity:.38}.tile:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.actb{position:sticky;top:0;z-index:2;background:var(--deep);color:#fff;border-radius:12px;padding:10px 12px;font-size:.9rem;border:3px dashed transparent}
+.bloc{border:2px solid var(--line);border-radius:14px;padding:10px;margin:12px 0}.bloc.act{border-color:var(--v);box-shadow:0 0 0 3px #8b5cf633}
+.bh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;cursor:pointer}.bba{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+button.mini{margin:0;padding:5px 9px;font-size:.78rem;border-radius:9px}
+.bz{position:relative;display:flex;min-height:50px;margin:8px 0 4px;border-radius:10px;border:2px dashed var(--v2);background:repeating-linear-gradient(90deg,var(--lil) 0 calc(12.5% - 1px),var(--line) calc(12.5% - 1px) 12.5%)}
+.bz em{margin:auto;color:#7a6aa8;font-size:.85rem;pointer-events:none}
+.bz.ok,.actb.ok{border:3px solid var(--mint);background-color:#0f9d7422}.bz.ko,.actb.ko{border:3px solid var(--pink);background-color:#ec489922}
+.pp{-webkit-user-drag:none;-webkit-tap-highlight-color:transparent;position:relative;background:var(--c);color:var(--f);border-radius:8px;padding:6px;font-size:.72rem;font-weight:800;line-height:1.1;overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:inset -2px 0 #fff,inset 0 -4px #0002}
+.pp b{display:block;font-size:1rem}.pp span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+@media(max-width:560px){.pp span{display:none}.pp{text-align:center;padding:4px 2px;display:flex;align-items:center;justify-content:center}.pp b{font-size:1.05rem}}
+.sum{margin:6px 0 10px;font-size:.92rem}.pl{margin:6px 0 4px;padding-left:24px;font-size:.88rem}.pl li{padding:2px 0}.pl .d{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.pl button{margin:0 0 0 6px;padding:0 7px;font-size:.75rem;background:#fff;color:var(--pink);border:1.5px solid var(--pink);border-radius:7px}
+.dragging{opacity:.35}.ghost{position:fixed;z-index:50;pointer-events:none;opacity:.92;transform:rotate(-2deg) scale(1.04);box-shadow:0 10px 24px #0005;border-radius:10px}
+.sv{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.sv>div:first-child{flex:1;min-width:200px}
+.mf{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line);margin-top:4px;gap:1px}.mf i{background:var(--c)}
+.fiche .fh{background:var(--c);color:var(--f);border-radius:14px;padding:12px 14px;margin-bottom:8px}.fiche .fh h2{color:inherit;margin:0}.fiche .fh span{font-size:.85rem;font-weight:600}
+.fiche h3{font-size:.95rem;color:var(--deep);margin:12px 0 4px}.fiche ol,.fiche ul{padding-left:22px}.fiche li{margin:2px 0}
+.fiche .nt{color:#c0267f;font-weight:700;font-style:italic;font-size:.88rem}.fiche .sch{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+/* Petits écrans : tuiles et blocs plus compacts */
+@media(max-width:560px){.tiles{gap:5px}.tile{min-height:42px;padding:4px 6px 18px;border-radius:8px}.tile .tn{font-size:.74rem;line-height:1.1}.tile .tm{left:6px;bottom:3px;font-size:.66rem}
+ .tile .inf{right:2px;bottom:2px;padding:0 6px;font-size:.66rem}.bz{min-height:42px;margin:6px 0 2px}.bloc{padding:8px;margin:10px 0}
+ .actb{padding:7px 10px;font-size:.84rem}#ench h3{margin:10px 0 4px;font-size:.84rem}.leg{font-size:.74rem;gap:4px 10px}.pl{font-size:.84rem}.pl li{padding:1px 0}}
+/* ── Partage de modèles / bibliothèque VinZ'Neuron ── */
+.bib .bm{display:flex;flex-direction:column;gap:8px;margin-top:10px}.bib .bm button{margin:0;text-align:left}.bib .ck{display:flex;gap:8px;align-items:flex-start;font-weight:600}.bib .ck input{width:auto;margin-top:3px}
+a.btn.alt{background:#fff;color:var(--v);border:2px solid var(--v);text-decoration:none;padding:10px 14px;border-radius:12px;font:700 .95rem/1.2 inherit;display:inline-block}
+.ej{margin:6px 0 2px;font-size:.9rem}.ej button.del{padding:0 7px;font-size:.75rem}
+nav button{font-size:.9rem}

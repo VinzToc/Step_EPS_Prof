@@ -1,5 +1,16 @@
 [
  {
+  "v": "1.5.0",
+  "date": "2026-12-03",
+  "titre": "Enchaînements et bibliothèque VinZ'Neuron",
+  "items": [
+   "Nouvel onglet « Enchaînements » : le même outil que dans StepCarnet (35 pas, blocs de 32 temps, fiches infos) pour préparer tes blocs et enchaînements.",
+   "Une séance imposée peut avoir un « Enchaînement à suivre » : il est transmis aux élèves dans le QR code de la séance.",
+   "Bouton « Partager… » sur les séances, blocs et enchaînements : télécharger le fichier, l'envoyer, ou le proposer à la bibliothèque VinZ'Neuron (fiche remplie dans l'appli).",
+   "« 📂 Importer un modèle » et lien vers la bibliothèque dans l'onglet Séances ; depuis la bibliothèque, le bouton « Importer dans StepEPS Prof » ajoute le modèle en un geste."
+  ]
+ },
+ {
   "v": "1.4.0",
   "date": "2026-12-03",
   "titre": "Deux onglets et filtre par classe ou groupe",

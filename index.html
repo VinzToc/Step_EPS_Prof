@@ -2,6 +2,7 @@
 <meta name="theme-color" content="#5b21b6"><link rel="apple-touch-icon" href="icons/icon-maskable-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/Icon-192-stepeps-prof.png"><link rel="stylesheet" href="css/style.css"></head>
 <body><header><img src="icons/Icon-stepeps-prof.png" alt="Logo Step EPS"><div><h1>STEP EPS</h1><p>Suivi enseignant</p></div></header>
 <main><div data-tab="s"><section class="card" id="si" aria-live="polite"></section></div>
+<div data-tab="e" hidden><div id="ench"></div></div>
 <div data-tab="b" hidden><section class="card"><h2>Récupérer les séances des élèves</h2><div class="bt"><button id="scan" type="button">📷 Scanner les QR codes</button><button class="alt" id="fi" type="button">📂 Importer des fichiers</button><button class="alt" id="sc" type="button">Liste MesAppsEPS Prof</button></div>
 <p><small>Scanne les « QR pour le prof » des élèves à la suite (la caméra reste ouverte), ou importe leurs fichiers (.xlsx, .json, .csv) et la liste de classe. <span id="ls"></span></small></p>
 <div class="drop" id="dz" tabindex="0"><b>Ou dépose ici les fichiers</b> <small>(Pronote, MesAppsEPS Prof ou carnet élève, reconnus automatiquement)</small></div>
@@ -11,7 +12,7 @@
 <button id="exx">Exporter le compilé .xlsx</button> <button class="alt" id="ex">.csv</button> <button class="alt" id="ps">Envoyer le résumé vers MesAppsEPS Prof</button> <button class="alt" id="rz">Effacer les séances</button></section>
 <section class="card" id="dt" aria-live="polite" hidden></section></div>
 <p id="ver" style="text-align:center"><small>Données stockées uniquement sur cet appareil · <a href="../MesAppsEPS_Prof/">MesAppsEPS Prof</a></small></p></main>
-<nav><button data-t="s" type="button">Séances</button><button data-t="b" type="button">Bilans élèves</button></nav>
+<nav><button data-t="s" type="button">Séances</button><button data-t="e" type="button">Enchaînements</button><button data-t="b" type="button">Bilans élèves</button></nav>
 <script src="version.js"></script>
-<script src="js/common.js"></script><script src="eps-core.js"></script><script src="js/vendor/qrcode.min.js"></script><script src="js/xlsx-mini.js"></script><script src="js/seance.js"></script><script src="js/prof.js"></script><script src="js/maj.js" data-nom="StepEPS Prof" data-cache="step-prof-" data-icone="icons/Icon-192-stepeps-prof.png" data-cles="step:prof" data-donnees="Les séances de tes élèves restent sur ton appareil"></script><script src="nouveautes.js" defer></script>
+<script src="js/common.js"></script><script src="eps-core.js"></script><script src="js/vendor/qrcode.min.js"></script><script src="js/xlsx-mini.js"></script><script src="js/seance.js"></script><script src="js/pas.js"></script><script src="js/biblio.js"></script><script src="js/enchainement.js"></script><script src="js/prof.js"></script><script src="js/maj.js" data-nom="StepEPS Prof" data-cache="step-prof-" data-icone="icons/Icon-192-stepeps-prof.png" data-cles="step:prof" data-donnees="Les séances de tes élèves restent sur ton appareil"></script><script src="nouveautes.js" defer></script>
 <script src="footer.js" data-pdc="prof" defer></script></body></html>
