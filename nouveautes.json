@@ -1,5 +1,12 @@
 [
  {
+  "v": "1.5.3",
+  "date": "2026-12-04",
+  "items": [
+   "« Proposer à la bibliothèque » envoie maintenant ta proposition directement à la bibliothèque VinZ'Neuron (plus besoin d'e-mail) : elle y est publiée après vérification. Si l'envoi direct est impossible, l'appli passe par ta messagerie comme avant."
+  ]
+ },
+ {
   "v": "1.5.2",
   "date": "2026-12-04",
   "items": [
