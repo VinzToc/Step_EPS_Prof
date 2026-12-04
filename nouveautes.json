@@ -1,5 +1,14 @@
 [
  {
+  "v": "1.5.2",
+  "date": "2026-12-04",
+  "items": [
+   "Chaque période de travail est suivie automatiquement d'une minute de pouls dans le chrono des élèves : 15 s de préparation, 30 s de prise de pouls, 15 s pour noter la FC. Les durées et la frise des séances en tiennent compte.",
+   "Partager… → « Afficher un QR code » sur un bloc ou un enchaînement : il s'ajoute aux sauvegardes de StepCarnet ou de StepEPS Prof qui le scanne.",
+   "Onglet Enchaînements : bouton « 📷 Scanner un bloc (QR) » ; le lecteur des résultats élèves accepte aussi les QR de blocs."
+  ]
+ },
+ {
   "v": "1.5.1",
   "date": "2026-12-03",
   "items": [

@@ -18,7 +18,7 @@ async function imp(files){const c={0:0,1:0,2:0,l:0};for(const f of files){try{co
   else{const R=csvIn(t);if(R.length)rowsIn(R,c)}}}catch(e){toast(f.name+' : '+e.message)}}
 sv();draw();toast([c.l&&`Liste : ${c.l} élèves`,(c[1]+c[2])&&`${c[1]} séance(s) ajoutée(s), ${c[2]} mise(s) à jour`].filter(Boolean).join(' · ')||'Fichier non reconnu')}
 /* Résultat reçu par QR code */
-function recoit(txt){const r=SEQ.lire(txt);if(!r)return{ok:false,msg:"Ce QR code n'est pas un résultat Step EPS"};if(r.t!='r')return{ok:false,msg:"C'est le QR d'une séance : il se scanne dans l'appli élève"};
+function recoit(txt){const r=SEQ.lire(txt);if(!r)return{ok:false,msg:"Ce QR code n'est pas un résultat Step EPS"};if(r.t=='b')return recoitQR(r.o);if(r.t!='r')return{ok:false,msg:"C'est le QR d'une séance : il se scanne dans l'appli élève"};
  const s={};F.forEach(([,k],i)=>s[k]=String(r.o.d[i]??'').trim());const x=addS(s);if(!x)return{ok:false,msg:'Résultat incomplet'};sv();draw();
  return{ok:true,msg:`✔ ${s.nom} ${s.prenom} (${s.classe})${s.sti?' – '+s.sti:''}${x==2?' · mis à jour':''}`}}
 function build(){const G={};D.rows.forEach(s=>(G[s.k]??=[]).push(s));const used=new Set(),out=[];
