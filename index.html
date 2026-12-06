@@ -4,8 +4,8 @@
 <main><div data-tab="s"><section class="card" id="si" aria-live="polite"></section></div>
 <div data-tab="e" hidden><div id="ench"></div></div>
 <div data-tab="b" hidden><section class="card"><h2>Récupérer les séances des élèves</h2><div class="bt"><button id="scan" type="button">📷 Scanner les QR codes</button><button class="alt" id="fi" type="button">📂 Importer des fichiers</button><button class="alt" id="sc" type="button">Liste MesAppsEPS Prof</button></div>
-<p><small>Scanne les « QR pour le prof » des élèves à la suite (la caméra reste ouverte), ou importe leurs fichiers (.xlsx, .json, .csv) et la liste de classe. <span id="ls"></span></small></p>
-<div class="drop" id="dz" tabindex="0"><b>Ou dépose ici les fichiers</b> <small>(Pronote, MesAppsEPS Prof ou carnet élève, reconnus automatiquement)</small></div>
+<p><small>Scanne les « QR pour le prof » des élèves à la suite (la caméra reste ouverte), ou importe leurs fichiers (.xlsx, .json, .csv). La liste de classe s'importe avec le bouton « 👥 Import des élèves depuis MesAppsEPS » du bandeau. <span id="ls"></span></small></p>
+<div class="drop" id="dz" tabindex="0"><b>Ou dépose ici les fichiers</b> <small>(MesAppsEPS Prof ou carnet élève, reconnus automatiquement)</small></div>
 <input type="file" id="f" accept=".csv,.xlsx,.json,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden></section>
 <section class="card"><h2>Afficher</h2><div class="seg" id="fm" role="group" aria-label="Filtrer par"></div><div class="chips" id="chips"></div><label>Rechercher un élève<input id="q" type="search" placeholder="Nom ou prénom" autocomplete="off"></label><h2 id="ftit" style="margin-top:14px"></h2><div class="s" id="st"></div></section>
 <section class="card"><h2>Élèves</h2><div class="tw"><table><thead><tr><th>Élève</th><th>Classe</th><th>Séances</th><th>Dernière</th><th>Validées</th><th>Fichier</th></tr></thead><tbody id="tb"></tbody></table></div>
@@ -15,4 +15,5 @@
 <nav><button data-t="s" type="button">Séances</button><button data-t="e" type="button">Enchaînements</button><button data-t="b" type="button">Bilans élèves</button></nav>
 <script src="version.js"></script>
 <script src="js/common.js"></script><script src="eps-core.js"></script><script src="js/vendor/qrcode.min.js"></script><script src="js/xlsx-mini.js"></script><script src="js/seance.js"></script><script src="js/pas.js"></script><script src="js/biblio.js"></script><script src="js/enchainement.js"></script><script src="js/prof.js"></script><script src="js/maj.js" data-nom="StepEPS Prof" data-cache="step-prof-" data-icone="icons/Icon-192-stepeps-prof.png" data-cles="step:prof" data-donnees="Les séances de tes élèves restent sur ton appareil"></script><script src="nouveautes.js" defer></script>
+<script src="portail-barre.js" data-pdc="prof" defer></script>
 <script src="footer.js" data-pdc="prof" defer></script></body></html>

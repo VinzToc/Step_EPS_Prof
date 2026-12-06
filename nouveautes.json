@@ -1,109 +1,116 @@
 [
- {
-  "v": "1.5.3",
-  "date": "2026-12-04",
-  "items": [
-   "« Proposer à la bibliothèque » envoie maintenant ta proposition directement à la bibliothèque VinZ'Neuron (plus besoin d'e-mail) : elle y est publiée après vérification. Si l'envoi direct est impossible, l'appli passe par ta messagerie comme avant."
-  ]
- },
- {
-  "v": "1.5.2",
-  "date": "2026-12-04",
-  "items": [
-   "Chaque période de travail est suivie automatiquement d'une minute de pouls dans le chrono des élèves : 15 s de préparation, 30 s de prise de pouls, 15 s pour noter la FC. Les durées et la frise des séances en tiennent compte.",
-   "Partager… → « Afficher un QR code » sur un bloc ou un enchaînement : il s'ajoute aux sauvegardes de StepCarnet ou de StepEPS Prof qui le scanne.",
-   "Onglet Enchaînements : bouton « 📷 Scanner un bloc (QR) » ; le lecteur des résultats élèves accepte aussi les QR de blocs."
-  ]
- },
- {
-  "v": "1.5.1",
-  "date": "2026-12-03",
-  "items": [
-   "Une séance n'est plus liée à une classe : tu choisis la classe ou le groupe au moment de l'utiliser (bouton « QR code »). Ton dernier choix est proposé par défaut.",
-   "Les séances partagées ou proposées à la bibliothèque ne contiennent ainsi aucune information sur tes classes. Les classes déjà enregistrées sur tes anciennes séances ont été retirées.",
-   "« Proposer à la bibliothèque » : plus de case « aucun nom d'élève » à cocher, puisque le fichier ne contient que les réglages de la séance, des blocs ou des enchaînements."
-  ]
- },
- {
-  "v": "1.5.0",
-  "date": "2026-12-03",
-  "titre": "Enchaînements et bibliothèque VinZ'Neuron",
-  "items": [
-   "Nouvel onglet « Enchaînements » : le même outil que dans StepCarnet (35 pas, blocs de 32 temps, fiches infos) pour préparer tes blocs et enchaînements.",
-   "Une séance imposée peut avoir un « Enchaînement à suivre » : il est transmis aux élèves dans le QR code de la séance.",
-   "Bouton « Partager… » sur les séances, blocs et enchaînements : télécharger le fichier, l'envoyer, ou le proposer à la bibliothèque VinZ'Neuron (fiche remplie dans l'appli).",
-   "« 📂 Importer un modèle » et lien vers la bibliothèque dans l'onglet Séances ; depuis la bibliothèque, le bouton « Importer dans StepEPS Prof » ajoute le modèle en un geste."
-  ]
- },
- {
-  "v": "1.4.0",
-  "date": "2026-12-03",
-  "titre": "Deux onglets et filtre par classe ou groupe",
-  "items": [
-   "Deux onglets en bas de l'écran : « Séances » pour créer et projeter les séances imposées, « Bilans élèves » pour récupérer et suivre les résultats.",
-   "Bilans élèves : choisis « Par classe » ou « Par groupe », puis touche une classe ou un groupe pour n'afficher que ses élèves (avec le nombre d'élèves).",
-   "Recherche d'un élève par son nom ou son prénom.",
-   "Récupération plus compacte : scanner les QR codes, importer des fichiers ou récupérer la liste MesAppsEPS Prof en un geste.",
-   "L'onglet et le filtre choisis sont retrouvés à la réouverture.",
-   "Mise à jour corrigée : le bandeau « Nouvelle version disponible » ne réapparaît plus une fois la mise à jour faite, et un message confirme que l'appli est à jour."
-  ]
- },
- {
-  "v": "1.3.0",
-  "date": "2026-12-03",
-  "items": [
-   "Vérification des mises à jour au lancement : un bandeau propose « Mettre à jour » dès qu'une nouvelle version est en ligne. Le numéro de version et un bouton « Vérifier les mises à jour » sont en bas de page.",
-   "À la première ouverture, StepEPS Prof propose de s'installer sur l'appareil (bouton Installer, ou marche à suivre sur iPhone / iPad). Le bouton « Installer l'appli » reste disponible en bas de page."
-  ]
- },
- {
-  "v": "1.2.1",
-  "date": "2026-12-03",
-  "items": [
-   "Les groupes d'enseignement importés dans MesAppsEPS Prof apparaissent maintenant dans le choix « Classe ou groupe » des séances imposées et dans le filtre des élèves.",
-   "La liste des élèves est relue depuis MesAppsEPS Prof à chaque ouverture et à la création d'une séance : un groupe ajouté dans le portail est visible tout de suite."
-  ]
- },
- {
-  "v": "1.2.0",
-  "date": "2026-12-02",
-  "titre": "Séances imposées par l'enseignant",
-  "items": [
-   "Séances imposées : crée une séance (objectif, séries, répétitions, temps de travail et de récupération, échauffement, retour au calme, consignes) et affiche-la en QR code, en plein écran pour la projeter.",
-   "Récupération des séances par QR code : scanne les téléphones des élèves à la suite, la caméra reste ouverte.",
-   "Import des fichiers élèves en .xlsx, .json ou .csv ; export du compilé en .xlsx.",
-   "Logo de l'en-tête corrigé."
-  ]
- },
- {
-  "v": "1.1.4",
-  "date": "2026-11-30",
-  "items": [
-   "Le portail s'appelle désormais « MesAppsEPS Prof » (textes de l'application mis à jour)."
-  ]
- },
- {
-  "v": "1.1.3",
-  "date": "2026-11-30",
-  "items": [
-   "Nouvelle carte « Installer l'appli sur cet appareil » : installation en un geste (Chrome, Edge, Android) ou rappel des étapes sur iPhone / iPad. « Plus tard » la masque 7 jours."
-  ]
- },
- {
-  "v": "1.1.2",
-  "date": "2026-11-27",
-  "items": [
-   "Module de données élèves (eps-core) harmonisé en version 2.7 : import des classes, groupes et fichiers Excel plus fiables."
-  ]
- },
- {
-  "v": "1.1.0",
-  "date": "2026-11-26",
-  "titre": "Mise à jour du 26 novembre 2026",
-  "items": [
-   "Nouveau logo « Suivi Prof » détouré pour l'icône d'installation.",
-   "Mode hors ligne corrigé (fichiers d'icônes manquants).",
-   "Bandeau de bas de page (confidentialité, contact) ajouté."
-  ]
- }
+  {
+    "v": "1.5.4",
+    "date": "2026-12-06",
+    "items": [
+      "Nouveau bandeau en haut de l'écran : « Retour vers MesAppsEPS Prof » et « 👥 Import des élèves depuis MesAppsEPS »."
+    ]
+  },
+  {
+    "v": "1.5.3",
+    "date": "2026-12-04",
+    "items": [
+      "« Proposer à la bibliothèque » envoie maintenant ta proposition directement à la bibliothèque VinZ'Neuron (plus besoin d'e-mail) : elle y est publiée après vérification. Si l'envoi direct est impossible, l'appli passe par ta messagerie comme avant."
+    ]
+  },
+  {
+    "v": "1.5.2",
+    "date": "2026-12-04",
+    "items": [
+      "Chaque période de travail est suivie automatiquement d'une minute de pouls dans le chrono des élèves : 15 s de préparation, 30 s de prise de pouls, 15 s pour noter la FC. Les durées et la frise des séances en tiennent compte.",
+      "Partager… → « Afficher un QR code » sur un bloc ou un enchaînement : il s'ajoute aux sauvegardes de StepCarnet ou de StepEPS Prof qui le scanne.",
+      "Onglet Enchaînements : bouton « 📷 Scanner un bloc (QR) » ; le lecteur des résultats élèves accepte aussi les QR de blocs."
+    ]
+  },
+  {
+    "v": "1.5.1",
+    "date": "2026-12-03",
+    "items": [
+      "Une séance n'est plus liée à une classe : tu choisis la classe ou le groupe au moment de l'utiliser (bouton « QR code »). Ton dernier choix est proposé par défaut.",
+      "Les séances partagées ou proposées à la bibliothèque ne contiennent ainsi aucune information sur tes classes. Les classes déjà enregistrées sur tes anciennes séances ont été retirées.",
+      "« Proposer à la bibliothèque » : plus de case « aucun nom d'élève » à cocher, puisque le fichier ne contient que les réglages de la séance, des blocs ou des enchaînements."
+    ]
+  },
+  {
+    "v": "1.5.0",
+    "date": "2026-12-03",
+    "titre": "Enchaînements et bibliothèque VinZ'Neuron",
+    "items": [
+      "Nouvel onglet « Enchaînements » : le même outil que dans StepCarnet (35 pas, blocs de 32 temps, fiches infos) pour préparer tes blocs et enchaînements.",
+      "Une séance imposée peut avoir un « Enchaînement à suivre » : il est transmis aux élèves dans le QR code de la séance.",
+      "Bouton « Partager… » sur les séances, blocs et enchaînements : télécharger le fichier, l'envoyer, ou le proposer à la bibliothèque VinZ'Neuron (fiche remplie dans l'appli).",
+      "« 📂 Importer un modèle » et lien vers la bibliothèque dans l'onglet Séances ; depuis la bibliothèque, le bouton « Importer dans StepEPS Prof » ajoute le modèle en un geste."
+    ]
+  },
+  {
+    "v": "1.4.0",
+    "date": "2026-12-03",
+    "titre": "Deux onglets et filtre par classe ou groupe",
+    "items": [
+      "Deux onglets en bas de l'écran : « Séances » pour créer et projeter les séances imposées, « Bilans élèves » pour récupérer et suivre les résultats.",
+      "Bilans élèves : choisis « Par classe » ou « Par groupe », puis touche une classe ou un groupe pour n'afficher que ses élèves (avec le nombre d'élèves).",
+      "Recherche d'un élève par son nom ou son prénom.",
+      "Récupération plus compacte : scanner les QR codes, importer des fichiers ou récupérer la liste MesAppsEPS Prof en un geste.",
+      "L'onglet et le filtre choisis sont retrouvés à la réouverture.",
+      "Mise à jour corrigée : le bandeau « Nouvelle version disponible » ne réapparaît plus une fois la mise à jour faite, et un message confirme que l'appli est à jour."
+    ]
+  },
+  {
+    "v": "1.3.0",
+    "date": "2026-12-03",
+    "items": [
+      "Vérification des mises à jour au lancement : un bandeau propose « Mettre à jour » dès qu'une nouvelle version est en ligne. Le numéro de version et un bouton « Vérifier les mises à jour » sont en bas de page.",
+      "À la première ouverture, StepEPS Prof propose de s'installer sur l'appareil (bouton Installer, ou marche à suivre sur iPhone / iPad). Le bouton « Installer l'appli » reste disponible en bas de page."
+    ]
+  },
+  {
+    "v": "1.2.1",
+    "date": "2026-12-03",
+    "items": [
+      "Les groupes d'enseignement importés dans MesAppsEPS Prof apparaissent maintenant dans le choix « Classe ou groupe » des séances imposées et dans le filtre des élèves.",
+      "La liste des élèves est relue depuis MesAppsEPS Prof à chaque ouverture et à la création d'une séance : un groupe ajouté dans le portail est visible tout de suite."
+    ]
+  },
+  {
+    "v": "1.2.0",
+    "date": "2026-12-02",
+    "titre": "Séances imposées par l'enseignant",
+    "items": [
+      "Séances imposées : crée une séance (objectif, séries, répétitions, temps de travail et de récupération, échauffement, retour au calme, consignes) et affiche-la en QR code, en plein écran pour la projeter.",
+      "Récupération des séances par QR code : scanne les téléphones des élèves à la suite, la caméra reste ouverte.",
+      "Import des fichiers élèves en .xlsx, .json ou .csv ; export du compilé en .xlsx.",
+      "Logo de l'en-tête corrigé."
+    ]
+  },
+  {
+    "v": "1.1.4",
+    "date": "2026-11-30",
+    "items": [
+      "Le portail s'appelle désormais « MesAppsEPS Prof » (textes de l'application mis à jour)."
+    ]
+  },
+  {
+    "v": "1.1.3",
+    "date": "2026-11-30",
+    "items": [
+      "Nouvelle carte « Installer l'appli sur cet appareil » : installation en un geste (Chrome, Edge, Android) ou rappel des étapes sur iPhone / iPad. « Plus tard » la masque 7 jours."
+    ]
+  },
+  {
+    "v": "1.1.2",
+    "date": "2026-11-27",
+    "items": [
+      "Module de données élèves (eps-core) harmonisé en version 2.7 : import des classes, groupes et fichiers Excel plus fiables."
+    ]
+  },
+  {
+    "v": "1.1.0",
+    "date": "2026-11-26",
+    "titre": "Mise à jour du 26 novembre 2026",
+    "items": [
+      "Nouveau logo « Suivi Prof » détouré pour l'icône d'installation.",
+      "Mode hors ligne corrigé (fichiers d'icônes manquants).",
+      "Bandeau de bas de page (confidentialité, contact) ajouté."
+    ]
+  }
 ]
