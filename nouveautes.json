@@ -1,5 +1,12 @@
 [
   {
+    "v": "1.6.0",
+    "date": "2026-12-07",
+    "items": [
+      "Nouveau bouton « 📤 Envoyer une séance vers SuiviProf » : choisis une séance enregistrée (par date), puis la classe et la séance du carnet SuiviProf. Une colonne « Bilan d'application » est créée avec, pour chaque élève : intensité d'effort, nombre de séries, durée des séries, FC moyenne observée et bilan par icône (✅ validé, ⬇️ intensité trop faible, ⬆️ intensité trop forte)."
+    ]
+  },
+  {
     "v": "1.5.5",
     "date": "2026-12-06",
     "items": [

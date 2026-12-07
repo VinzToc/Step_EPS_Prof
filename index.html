@@ -9,11 +9,12 @@
 <input type="file" id="f" accept=".csv,.xlsx,.json,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden></section>
 <section class="card"><h2>Afficher</h2><div class="seg" id="fm" role="group" aria-label="Filtrer par"></div><div class="chips" id="chips"></div><label>Rechercher un élève<input id="q" type="search" placeholder="Nom ou prénom" autocomplete="off"></label><h2 id="ftit" style="margin-top:14px"></h2><div class="s" id="st"></div></section>
 <section class="card"><h2>Élèves</h2><div class="tw"><table><thead><tr><th>Élève</th><th>Classe</th><th>Séances</th><th>Dernière</th><th>Validées</th><th>Fichier</th></tr></thead><tbody id="tb"></tbody></table></div>
-<button id="exx">Exporter le compilé .xlsx</button> <button class="alt" id="ex">.csv</button> <button class="alt" id="ps">Envoyer le résumé vers MesAppsEPS Prof</button> <button class="alt" id="rz">Effacer les séances</button></section>
+<button id="exx">Exporter le compilé .xlsx</button> <button class="alt" id="ex">.csv</button> <button id="sps" style="background:#0f7b6c">📤 Envoyer une séance vers SuiviProf</button> <button class="alt" id="ps">Envoyer le résumé vers MesAppsEPS Prof</button> <button class="alt" id="rz">Effacer les séances</button></section>
 <section class="card" id="dt" aria-live="polite" hidden></section></div>
 <p id="ver" style="text-align:center"><small>Données stockées uniquement sur cet appareil · <a href="../MesAppsEPS_Prof/">MesAppsEPS Prof</a></small></p></main>
 <nav><button data-t="s" type="button">Séances</button><button data-t="e" type="button">Enchaînements</button><button data-t="b" type="button">Bilans élèves</button></nav>
 <script src="version.js"></script>
 <script src="js/common.js"></script><script src="eps-core.js"></script><script src="js/vendor/qrcode.min.js"></script><script src="js/xlsx-mini.js"></script><script src="js/seance.js"></script><script src="js/pas.js"></script><script src="js/biblio.js"></script><script src="js/enchainement.js"></script><script src="js/prof.js"></script><script src="js/maj.js" data-nom="StepEPS Prof" data-cache="step-prof-" data-icone="icons/Icon-192-stepeps-prof.png" data-cles="step:prof" data-donnees="Les séances de tes élèves restent sur ton appareil"></script><script src="nouveautes.js" defer></script>
+<script src="sp-send.js"></script><script src="js/sp-step.js"></script>
 <script src="portail-barre.js" data-pdc="prof" defer></script>
 <script src="footer.js" data-pdc="prof" defer></script></body></html>
