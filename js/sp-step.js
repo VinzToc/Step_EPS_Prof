@@ -17,4 +17,5 @@ function envoyer(g){const nom=(g.sti||OBJ[g.obj]||'Step')+' '+SPSend.frD(g.date)
 window.spStep=()=>{const G=groupes();SPSend.pick({titre:'📤 Envoyer une séance vers SuiviProf',list:G.map(g=>({lab:`${SPSend.frD(g.date)} · ${g.sti||OBJ[g.obj]||'séance libre'} · ${g.L.length} élève(s)`,
   sub:[...new Set(g.L.map(o=>o.x.classe))].join(', '),go:()=>envoyer(g)}))})};
 document.getElementById('sps')?.addEventListener('click',()=>spStep());
+SPSend.auto(()=>spStep());
 })();
