@@ -19,7 +19,7 @@ const read=()=>{try{return JSON.parse(localStorage.getItem(SPK)||'null')}catch(e
 const CSS=`.sps-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:99999;padding:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .sps-box{background:#fff;color:#1b2333;border-radius:16px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:18px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
 .sps-box h3{margin:0 0 6px;font-size:1.15rem;color:#0f4c81}.sps-box p{margin:6px 0;font-size:.9rem;line-height:1.35}
-.sps-box label{display:block;font-size:.85rem;font-weight:700;margin:10px 0 0}.sps-box select{display:block;width:100%;margin-top:4px;padding:9px;border-radius:10px;border:1px solid #b9c4d6;font-size:.95rem;background:#fff;color:#1b2333}
+.sps-box label{display:block;font-size:.85rem;font-weight:700;margin:10px 0 0;color:#1b2333;text-transform:none;letter-spacing:0}.sps-box select{display:block;width:100%;margin-top:4px;padding:9px;border-radius:10px;border:1px solid #b9c4d6;font-size:.95rem;background:#fff;color:#1b2333}
 .sps-i{border-radius:10px;padding:8px 10px;font-size:.85rem;margin-top:10px}.sps-i.ok{background:#e6f7ee;color:#11613a}.sps-i.ko{background:#fdeceb;color:#8f241b}
 .sps-row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}.sps-row button{border:0;border-radius:10px;padding:10px 16px;font-weight:800;font-size:.95rem;cursor:pointer}
 .sps-go{background:#1f9d55;color:#fff}.sps-no{background:#e4e8ef;color:#1b2333}.sps-prev{font-size:.8rem;background:#f3f6fb;border-radius:10px;padding:8px 10px;margin-top:8px;color:#334}`;
