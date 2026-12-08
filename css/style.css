@@ -106,3 +106,6 @@ a.btn.alt{background:#fff;color:var(--v);border:2px solid var(--v);text-decorati
 nav button{font-size:.9rem}
 .cih{font-size:.85rem;color:var(--deep);margin:12px 0 0}
 .p-pp{background:#f59e0b}.p-pc{background:#e11d48}.p-pr{background:#34d399}
+.qrn{text-align:center;margin:4px 0}.qrnav{justify-content:center;margin:6px 0}
+/* Bandeau commun portail-barre.js : sur petit écran, il passe sous le titre et ses boutons vont à la ligne (évite que la page déborde) */
+@media(max-width:700px){header{flex-wrap:wrap}header #eps-barre{flex:1 1 100%!important;max-width:100%;margin-left:0!important}}

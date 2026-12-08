@@ -19,8 +19,12 @@ async function imp(files){const c={0:0,1:0,2:0,l:0};for(const f of files){try{co
 sv();draw();toast([c.l&&`Liste : ${c.l} élèves`,(c[1]+c[2])&&`${c[1]} séance(s) ajoutée(s), ${c[2]} mise(s) à jour`].filter(Boolean).join(' · ')||'Fichier non reconnu')}
 /* Résultat reçu par QR code */
 function recoit(txt){const r=SEQ.lire(txt);if(!r)return{ok:false,msg:"Ce QR code n'est pas un résultat Step EPS"};if(r.t=='b')return recoitQR(r.o);if(r.t!='r')return{ok:false,msg:"C'est le QR d'une séance : il se scanne dans l'appli élève"};
- const s={};F.forEach(([,k],i)=>s[k]=String(r.o.d[i]??'').trim());const x=addS(s);if(!x)return{ok:false,msg:'Résultat incomplet'};sv();draw();
- return{ok:true,msg:`✔ ${s.nom} ${s.prenom} (${s.classe})${s.sti?' – '+s.sti:''}${x==2?' · mis à jour':''}`}}
+ /* v1 : une séance (d = valeurs de F) ; v2 : QR du carnet (c = NOM, Prénom, Classe ; d = séances sans l'identité ; p = [n° du QR, nombre de QR]) */
+ const lignes=r.o.v==2&&Array.isArray(r.o.c)?r.o.d.map(L=>[...r.o.c,...L]):[r.o.d];let n=0,m=0,s={};
+ for(const L of lignes){s={};F.forEach(([,k],i)=>s[k]=String(L[i]??'').trim());const x=addS(s);if(x==1)n++;else if(x==2)m++}
+ if(!n&&!m)return{ok:false,msg:'Résultat incomplet'};sv();draw();const qui=`${s.nom} ${s.prenom} (${s.classe})`;
+ if(r.o.v!=2)return{ok:true,msg:`✔ ${qui}${s.sti?' – '+s.sti:''}${m?' · mis à jour':''}`};
+ return{ok:true,msg:`✔ ${qui}${r.o.p?` · QR ${r.o.p[0]}/${r.o.p[1]}`:''} : ${n?n+' séance'+(n>1?'s':'')+' ajoutée'+(n>1?'s':''):''}${n&&m?', ':''}${m?m+' déjà reçue'+(m>1?'s':''):''}`}}
 function build(){const G={};D.rows.forEach(s=>(G[s.k]??=[]).push(s));const used=new Set(),out=[];
 const find=(g,k)=>D.list.find((e,i)=>!used.has(i)&&tk(e.n)==k)||D.list.find((e,i)=>!used.has(i)&&sub(tk(e.n),k));
 for(const k in G){const g=G[k],s=g[0],e=find(g,k);if(e)used.add(D.list.indexOf(e));
