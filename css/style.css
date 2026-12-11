@@ -109,3 +109,24 @@ nav button{font-size:.9rem}
 .qrn{text-align:center;margin:4px 0}.qrnav{justify-content:center;margin:6px 0}
 /* Bandeau commun portail-barre.js : sur petit écran, il passe sous le titre et ses boutons vont à la ligne (évite que la page déborde) */
 @media(max-width:700px){header{flex-wrap:wrap}header #eps-barre{flex:1 1 100%!important;max-width:100%;margin-left:0!important}}
+/* ── Chrono de séance (js/chrono.js, commun avec StepCarnet) : minute de pouls, tuiles des pas, écran épuré ── */
+.chr.p-pp{background:linear-gradient(160deg,#b45309,#f59e0b)}.chr.p-pc{background:linear-gradient(160deg,#9f1239,#e11d48)}.chr.p-pr{background:linear-gradient(160deg,#047857,#34d399)}
+.chr.p-pc .chr-l::before{content:'❤ ';display:inline-block;animation:bat 1s infinite}@keyframes bat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}}
+.chr-fc .bpm{display:block;margin-top:6px;font-size:1.1rem}
+.chr-en{background:#fff;color:var(--ink);border-radius:14px;padding:8px 10px;margin:8px auto 0;width:min(560px,100%);text-align:left;max-height:36vh;overflow:auto;box-sizing:border-box}
+.chr-eh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:.92rem}.chr-eh button{margin:0;padding:3px 10px;font-size:.78rem;border-radius:99px}
+.chr-en.ferme .chr-eb{display:none}.chr-bl{margin-top:6px}.chr-bl>b{display:block;font-size:.8rem;color:var(--deep);margin-bottom:3px}.chr-bl>b small{font-weight:600;color:#6b5f8a}
+.chr-row{display:flex;flex-wrap:wrap;gap:4px}.chr-row span{background:var(--c);color:var(--f);border-radius:8px;padding:4px 8px;font-size:.8rem;font-weight:700;line-height:1.2}
+.chr-row span i{font-style:normal;opacity:.8;margin-right:5px}.chr-row span b{margin-left:4px;font-weight:900;white-space:nowrap}
+.chr:has(.chr-en:not([hidden])) .chr-t{font-size:clamp(4rem,22vw,11rem)}
+/* Tuiles des pas pendant la séance : lisibles en pleine activité */
+.chr-row{gap:5px}.chr-row span{font-size:.95rem;padding:6px 10px;border-radius:9px}.chr-bl>b{font-size:.88rem}.chr-en{max-height:44vh}
+/* Écran épuré pendant le travail : seuls restent la couleur, le chrono et les tuiles des pas */
+.chr.epure .chr-top span,.chr.epure .chr-l,.chr.epure .chr-n,.chr.epure .chr-nx,.chr.epure .chr-bar,.chr.epure .chr-eh,.chr.epure .chr-bl>b{display:none}
+.chr.epure .chr-t{font-size:clamp(4.5rem,24vw,10rem);margin:auto 0 .2em}
+.chr.epure .chr-en{background:none;padding:0;max-height:none;overflow:visible;margin-bottom:auto;width:min(620px,100%)}.chr.epure .chr-en.ferme .chr-eb{display:block}
+.chr.epure .chr-bl{margin:0;padding:10px 0}.chr.epure .chr-bl+.chr-bl{border-top:2px solid #ffffff66}
+.chr.epure .chr-row{gap:7px;justify-content:center}.chr.epure .chr-row span{font-size:clamp(1rem,4.6vw,1.35rem);padding:8px 12px;border-radius:12px;border:2px solid #fff;box-shadow:0 3px 10px #0003}
+.chr.epure .chr-row span i{display:none}
+.chr.epure .chr-btn{opacity:.6}.chr.epure .chr-btn button{padding:8px 10px;font-size:.85rem}
+@media(min-width:900px){.chr.epure .chr-en{width:min(1200px,100%)}.chr.epure .chr-row{gap:12px}.chr.epure .chr-row span{font-size:clamp(1.4rem,2.6vw,2.6rem);padding:10px 18px;border-radius:16px;border-width:3px}.chr.epure .chr-bl{padding:16px 0}}
