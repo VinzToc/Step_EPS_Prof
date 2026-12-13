@@ -1,9 +1,17 @@
 [
  {
-  "v": "1.8.1",
+  "v": "1.8.2",
   "date": "2026-12-09",
   "items": [
    "Sauvegarde automatique : si un dossier de sauvegarde est choisi dans MesAppsEPS Prof (ordinateur, Chrome ou Edge), l'appli y enregistre maintenant elle-même la sauvegarde complète dès que vos données changent. Un petit bandeau « Reprendre » s'affiche si le navigateur demande de réautoriser le dossier."
+  ]
+ },
+ {
+  "v": "1.8.1",
+  "date": "2026-12-13",
+  "items": [
+   "Chrono de séance : boutons A− / A+ pour agrandir les tuiles des pas pendant le travail.",
+   "La minute de pouls est désormais comprise dans la récupération indiquée (4 min de récup = 1 min de pouls + 3 min de récupération). Si la récup est inférieure à 1 min, seule la minute de pouls est faite."
   ]
  },
  {
