@@ -1,5 +1,15 @@
 [
  {
+  "v": "1.8.0",
+  "date": "2026-12-13",
+  "titre": "Crée tes propres pas",
+  "items": [
+   "Onglet Enchaînements → « ➕ Créer un pas » : nom, nombre de temps, niveau (couleur), changement de pied, description, repères, critères de réalisation et image du schéma (photo ou capture, allégée automatiquement).",
+   "Tes pas apparaissent dans « ⭐ Pas personnalisés » et s'utilisent comme les autres dans les blocs et enchaînements. « infos » → « ✏️ Modifier » ou ✕ pour les corriger ou les supprimer.",
+   "Ils voyagent avec tes séances et blocs : dans les QR codes (nom, temps, niveau) et dans les fichiers partagés ou proposés à la bibliothèque (fiche complète avec l'image)."
+  ]
+ },
+ {
   "v": "1.7.0",
   "date": "2026-12-11",
   "titre": "Lance tes séances depuis l'appli prof",

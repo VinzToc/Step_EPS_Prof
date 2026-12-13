@@ -83,7 +83,7 @@ function lireSI(){const v=id=>$('#'+id).value.trim(),S={k:'S',v:1,id:ed.id||Date
  const bad=['w','r','R','e','rc'].filter(k=>isNaN(S[k]));for(const k of Object.keys(S))if(S[k]===''||S[k]===0||Number.isNaN(S[k]))delete S[k];if(S.rp==1)delete S.r;
  const en=v('qen'),x=en=='_ed'?ed.ench:E.enchs.find(e=>e.id==en);if(x)S.ench={id:x.id,nom:x.nom,b:x.b.map(L=>[...L])};return{S,bad}}
 /* Séance → contenu du QR : l'enchaînement voyage en code compact (« nom|codes », 1 caractère par pas) */
-function pourQR(S){const o={...S};delete o.ench;if(S.ench?.b?.length)o.x=String(S.ench.nom).slice(0,30).replace(/\|/g,'/')+'|'+PASC.enc(S.ench.b);return o}
+function pourQR(S){const o={...S};delete o.ench;if(S.ench?.b?.length){const X=[];o.x=String(S.ench.nom).slice(0,30).replace(/\|/g,'/')+'|'+PASC.enc(S.ench.b,X);if(X.length)o.xp=X}return o}
 /* Utiliser une séance : on choisit la classe ou le groupe au moment d'afficher le QR code (la séance elle-même ne garde aucune classe) */
 function qrSI(S){const cl=[...new Set(D.list.map(e=>e.c).filter(Boolean))].sort(),gp=[...new Set(D.list.flatMap(e=>e.g||[]))].sort();
  if(!cl.length&&!gp.length)return montreQR(S,'');const der=U.cible??cls,o=document.createElement('div');o.className='ov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
@@ -121,7 +121,7 @@ function onglet(t){U.t=t;svU();document.querySelectorAll('[data-tab]').forEach(e
 document.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>onglet(b.dataset.t));onglet(['s','e','b'].includes(U.t)?U.t:'s');
 
 /* ── Outil d'enchaînement (js/enchainement.js, commun avec StepCarnet) et modèles de la bibliothèque ── */
-window.ENCH_BIBLIO=true;
+window.ENCH_BIBLIO=true;window.PAS_EDIT=true;   /* formulaire « Créer un pas » (pas personnalisés) */
 window.ENCH_CIBLES=()=>D.seances.map(S=>[S.id,`Séance imposée : ${S.t}${S.ench?' (déjà : '+S.ench.nom+')':''}`]);
 window.ENCH_ASSOCIE=(v,lien)=>{const S=D.seances.find(x=>x.id==v);if(!S)return'';S.ench=lien;sv();drawSI();return`séance « ${S.t} » (le QR code de la séance le transmet aux élèves)`};
 /* Modèle importé (fichier ou bibliothèque) : séances ajoutées aux séances imposées, blocs et enchaînements à l'outil */
